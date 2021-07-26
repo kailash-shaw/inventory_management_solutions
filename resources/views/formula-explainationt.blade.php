@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    @include('head')
+    <style>
+        .btn-info {
+            margin: 15px
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            font: 14px/1.4 Sans-Serif;
+
+        }
+
+        form {
+            float: left;
+            margin: 20px;
+        }
+
+        form>div {
+            position: relative;
+            overflow: hidden;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            border: 2px solid gray;
+            background: none;
+            position: relative;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            padding: 8px 12px;
+            outline: 0;
+            margin-bottom: 15px;
+        }
+
+        form input:valid,
+        form textarea:valid {
+            background: white;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            border-color: #f06d06;
+        }
+
+        form input:focus+label,
+        form textarea:focus+label {
+            background: #f06d06;
+            color: white;
+            font-size: 70%;
+            padding: 1px 6px;
+            z-index: 2;
+            text-transform: uppercase;
+            margin-right: 40px !important;
+        }
+
+        form label {
+            transition: background 0.2s, color 0.2s, top 0.2s, bottom 0.2s, right 0.2s, left 0.2s;
+            position: absolute;
+            color: #999;
+            padding: 7px 6px;
+            margin-bottom: 16px;
+        }
+
+        form textarea {
+            display: block;
+            resize: vertical;
+        }
+
+        form.go-right label {
+            top: 2px;
+            right: 100%;
+            width: 100%;
+            margin-right: -104%;
+            bottom: 2px;
+        }
+
+        form.go-right input:focus+label,
+        form.go-right textarea:focus+label {
+            right: 0;
+            margin-right: 0;
+            width: 40%;
+            padding-top: 5px;
+        }
+
+        @media only screen and (max-width:479px) {
+            form {
+                width: 100%;
+            }
+
+            .tbl-div {
+                max-width: 92% !important;
+                overflow: scroll;
+            }
+
+            form input,
+            form textarea {
+                width: 94%;
+            }
+
+            .text-info p {
+                font-size: 15px;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    @include('header')
+
+
+    <!-- Section about -->
+
+    <!-- end section about -->
+
+    <div class="row hidden-sm hidden-xs hidden-md"></div>
+    <section class="our-services-area bg-gray pt-5 mt-50 hidden-sm hidden-xs hidden-md"></section>
+
+
+    <section class="our-services-area bg-gray pt-5 mt-50">
+
+
+        {{--{{dd(Session()->get('probability_failures') )}}--}}
+        <h1 class="text-info text-center">Formula Explanation</h1>
+        <div style="text-align:center" style="width:100%;">
+            <iframe
+                src="https://docs.google.com/viewer?url=https://inventorymanagementsolutions.in/inventory/assets/doc/inventory.pdf&embedded=true"
+                frameborder="0" height="900px" width="100%"></iframe>
+        </div>
+
+
+
+
+    </section>
+
+    <!--:- Footer section -:--->
+    @include('footer')
+
+    <a href="#" class="scrollup"><i class="fa fa-angle-up fa-2x"></i></a>
+
+
+
+
+
+    <!-- javascript -->
+    <script src="{{ url('inventory') }}/assets/js/jquery-1.9.1.min.js"></script>
+    <!-- <script src="assets/js/jquery.easing.js"></script> -->
+    <!-- <script src="assets/js/classie.js"></script> -->
+    {{-- <script src="{{ url('inventory') }}/assets/js/bootstrap.min.js"></script> --}}
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"
+        integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous">
+    </script>
+
+
+    <script src="{{ url('inventory') }}/assets/js/slippry.min.js"></script>
+
+    <script src="{{ url('inventory') }}/assets/js/custom.js"></script>
+</body>
+
+</html>
