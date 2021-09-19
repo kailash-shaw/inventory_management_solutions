@@ -168,6 +168,28 @@ class UserController extends Controller
         $request->session()->forget(['isAdminLogin', 'loginAdminID']);
         //Session::forget('isAdminLogin');
         //Session::forget('loginAdminID');
+
+        $request->session()->forget([
+            'max_age_sp',
+            'user_data_record',
+            'user_data_record',
+            'spare_part_cost',
+            'no_req_fails',
+            'stock_out_cost',
+            'rate_of_interest_working_capital',
+            'total_spare_in_stock',
+
+            'inventory_carrying_cost_rate',
+            'probability_failures',
+            'fail_assumption',
+
+            'cost_of_failure_probability_failure_cost',
+            'including_inventory_carrying_cost_annualy_with_probability',
+            'total_computation'
+        ]);
+
+
+
         return redirect()->route('login');
     }
 

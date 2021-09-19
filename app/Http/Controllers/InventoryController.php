@@ -33,7 +33,7 @@ class InventoryController extends Controller
             $data['max_age_sp'] = $max_age_sp;
 
             $spare_part_cost = $request->input('spare_part_cost');
-            $data['spare_part_cost'] = $spare_part_cost;
+
 
             $stock_out_cost = $request->input('stock_out_cost');
             $data['stock_out_cost'] = $stock_out_cost;
@@ -43,6 +43,12 @@ class InventoryController extends Controller
 
             $total_spare_in_stock = $request->input('total_spare_in_stock');
             $data['total_spare_count_in_stock'] = $total_spare_in_stock;
+
+            // $no_req_fails = $request->input('no_req_fails');
+            $no_req_fails = $total_spare_in_stock;
+            $data['no_req_fails'] = $no_req_fails;
+
+
             // $total_requirement = $request->input('total_requirement');
 
 
@@ -68,11 +74,15 @@ class InventoryController extends Controller
 
             /***:- failure assumption from user data -:***/
             $fail_assumption = [];
-
-            foreach ($probability as $key => $value) {
-                $failular_year_assumption = $this->failular_year_assumption1($total_year, $key);
+            $fail_assumption_no =  $no_req_fails;
+            for ($i = 0; $i <= $fail_assumption_no; $i++) {
+                $failular_year_assumption = $this->failular_year_assumption1($total_year, $i);
                 $fail_assumption[] = $failular_year_assumption;
             }
+            /*foreach ($probability as $key => $value) {
+                $failular_year_assumption = $this->failular_year_assumption1($total_year, $key);
+                $fail_assumption[] = $failular_year_assumption;
+            }*/
 
 
             $data['probability'] = $probability;
@@ -148,10 +158,17 @@ class InventoryController extends Controller
             /***:- Step 4: Inventory carrying cost per year -:***/
             if ($inventory_carrying_cost_rate) {
                 $fail_assumption_step_4 = [];
-                foreach ($probability as $key => $value) {
-                    $failular_year_assumption = $this->failular_year_assumption2($total_year, $key);
+
+                for ($i = 0; $i <= $fail_assumption_no; $i++) {
+                    $failular_year_assumption = $this->failular_year_assumption2($total_year, $i);
                     $fail_assumption_step_4[] = $failular_year_assumption;
                 }
+
+                /* foreach ($probability as $key => $value) {
+                    $failular_year_assumption = $this->failular_year_assumption2($total_year, $key);
+                    $fail_assumption_step_4[] = $failular_year_assumption;
+                }*/
+
                 $step4 = $this->step4($total_spare_in_stock, $inventory_carrying_cost_rate, $spare_part_cost, $fail_assumption_step_4);
                 $data['including_inventory_carrying_cost_annualy'] = $step4;
 
@@ -162,7 +179,7 @@ class InventoryController extends Controller
                     $prob_cost = 0;
                     foreach ($future_cost as $failure => $cost) {
                         // $prob_cost += $cost * $probability[$failure];
-                        $prob_cost += $cost * ($probability[$failure] ?? 1);
+                        $prob_cost += $cost * ($probability[$failure] ?? 0);
                     }
                     $inv_carry_cost_annualy_probability_cost[] = $prob_cost;
                 }
@@ -189,6 +206,7 @@ class InventoryController extends Controller
                 'user_data_record' => $user_data_record,
                 // 'user_data_record' => $request->input('dynamic_form'),
                 'spare_part_cost' => $spare_part_cost,
+                'no_req_fails' => $no_req_fails,
                 'stock_out_cost' => $stock_out_cost,
                 'rate_of_interest_working_capital' => $rate_of_interest_working_capital,
                 'total_spare_in_stock' => $total_spare_in_stock,
@@ -216,7 +234,7 @@ class InventoryController extends Controller
             $prob_cost = 0;
             foreach ($future_cost as $failure => $cost) {
                 // $prob_cost += $cost * $probability[$failure];
-                $prob_cost += $cost * ($probability[$failure] ?? 1);
+                $prob_cost += $cost * ($probability[$failure] ?? 0);
             }
             $probability_cost[] = $prob_cost;
         }

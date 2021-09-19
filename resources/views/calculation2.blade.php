@@ -4,6 +4,7 @@ $max_age_sp = Session()->has('max_age_sp') ? Session()->get('max_age_sp') : 0;
 $user_data_record = Session()->has('user_data_record') ? Session()->get('user_data_record') : [];
 $spare_part_cost = Session()->has('spare_part_cost') ? Session()->get('spare_part_cost') : null;
 $stock_out_cost = Session()->has('stock_out_cost') ? Session()->get('stock_out_cost') : null;
+$no_req_fails = Session()->has('no_req_fails') ? Session()->get('no_req_fails') : 0;
 $rate_of_interest_working_capital = Session()->has('rate_of_interest_working_capital') ?
 Session()->get('rate_of_interest_working_capital') : null;
 
@@ -255,6 +256,7 @@ $inventory_carrying_cost_rate = Session()->has('inventory_carrying_cost_rate') ?
                                             </div>
                                         </div>
                                     </div>
+
                                     <div class="line"></div>
 
                                     <div class="row">
@@ -293,56 +295,66 @@ $inventory_carrying_cost_rate = Session()->has('inventory_carrying_cost_rate') ?
                                         </div>
                                     </div>
 
-
-
-
-                                    <div class="row">
-                                        <p class="col-sm-4 form-control-label">Inventory carrying cost
-                                            <br><small>(In percentage, per annum)</small></p>
+                                    {{-- <div class="row">
+                                        <p class="col-sm-4 form-control-label">No of requarment/failures</p>
                                         <div class="col-sm-4">
                                             <div class="form-group-material">
 
-                                                <input id="inventory_carrying_cost_rate" type="number" min="0"
-                                                    step="any" name="inventory_carrying_cost_rate"
-                                                    class="input-material"
-                                                    value="{{ $inventory_carrying_cost_rate?$inventory_carrying_cost_rate:'' }}">
-                                                {{-- <label for="inventory_carrying_cost_rate" class="label-material">
+                                                <input id="no_req_fails" type="number" min="0" name="no_req_fails"
+                                                    step="any" class="input-material" required
+                                                    data-msg-required="Please enter no. of requerments."
+                                                    data-msg-min="Please provide stock out cost."
+                                                    value="{{ $no_req_fails?$no_req_fails:'' }}">
+                            </div>
+                        </div>
+                    </div> --}}
+
+
+                    <div class="row">
+                        <p class="col-sm-4 form-control-label">Inventory carrying cost
+                            <br><small>(In percentage, per annum)</small></p>
+                        <div class="col-sm-4">
+                            <div class="form-group-material">
+
+                                <input id="inventory_carrying_cost_rate" type="number" min="0" step="any"
+                                    name="inventory_carrying_cost_rate" class="input-material"
+                                    value="{{ $inventory_carrying_cost_rate?$inventory_carrying_cost_rate:'' }}">
+                                {{-- <label for="inventory_carrying_cost_rate" class="label-material">
                                     Rate per annum
                                 </label> --}}
 
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="line"></div>
-                                    <div class="form-group row">
-                                        <div class="col-sm-4 col-sm-offset-4 form-inline">
-
-                                            <div class="input-group">
-
-                                                <button type="submit" class="btn btn-info  ">Check
-                                                    Result</button>
-
-                                                <button type="reset"
-                                                    class="btn btn-warning rounded-right">Reset</button>
-
-
-                                            </div>
-
-
-
-                                        </div>
-                                    </div>
-                                </form>
                             </div>
-                            {{-- <div class="panel-footer">Footer</div> --}}
                         </div>
-
                     </div>
 
+                    <div class="line"></div>
+                    <div class="form-group row">
+                        <div class="col-sm-4 col-sm-offset-4 form-inline">
 
+                            <div class="input-group">
+
+                                <button type="submit" class="btn btn-info  ">Check
+                                    Result</button>
+
+                                <button type="reset" class="btn btn-warning rounded-right">Reset</button>
+
+
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                    </form>
                 </div>
+                {{-- <div class="panel-footer">Footer</div> --}}
             </div>
+
+        </div>
+
+
+        </div>
+        </div>
 
 
 

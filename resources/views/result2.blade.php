@@ -4,6 +4,7 @@ $max_age_sp = Session()->has('max_age_sp') ? Session()->get('max_age_sp') : 10;
 $user_data_record = Session()->has('user_data_record') ? Session()->get('user_data_record') : [];
 $spare_part_cost = Session()->has('spare_part_cost') ? Session()->get('spare_part_cost') : null;
 $stock_out_cost = Session()->has('stock_out_cost') ? Session()->get('stock_out_cost') : null;
+$no_req_fails = Session()->has('no_req_fails') ? Session()->get('no_req_fails') : 0;
 $rate_of_interest_working_capital = Session()->has('rate_of_interest_working_capital') ?
 Session()->get('rate_of_interest_working_capital') : null;
 
@@ -162,6 +163,10 @@ $inventory_carrying_cost_rate = Session()->has('inventory_carrying_cost_rate') ?
                         <th>Spare part in stock</th>
                         <td>{{$total_spare_count_in_stock??0}}</td>
                     </tr>
+                    {{-- <tr>
+                        <th>No. of requarment / fails</th>
+                        <td> {{$no_req_fails??0}}</td>
+                    </tr> --}}
                     <tr>
                         <th>Value/Cost of spare parts</th>
                         <td>{{$spare_part_cost??0}}</td>
@@ -170,6 +175,7 @@ $inventory_carrying_cost_rate = Session()->has('inventory_carrying_cost_rate') ?
                         <th>Stock out cost</th>
                         <td> {{$stock_out_cost??0}}</td>
                     </tr>
+
                     <tr>
                         <th>Rate of interest on working capital </th>
                         <td>{{$rate_of_interest_working_capital??0}}%</td>
@@ -245,8 +251,16 @@ $inventory_carrying_cost_rate = Session()->has('inventory_carrying_cost_rate') ?
             <table class="table">
                 <thead class="thead-light">
                     <tr>
-                        <th>Number of failurs</th>
-                        <th>Cost(Rs)</th>
+                        <th>Number of spare in stock</th>
+                        <th>Total Cost (Rs.)
+
+                            {{-- <p>
+                                <small> --}}
+                            Cost of Failure + Inventory Carrying Cost
+
+                            {{-- </small>
+                            </p> --}}
+                        </th>
                     </tr>
                 </thead>
                 <tbody>

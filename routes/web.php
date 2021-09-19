@@ -3,7 +3,15 @@
 use Illuminate\Support\Facades\Route;
 
 
-
+Route::get('clear', function () {
+    Artisan::call('route:clear');
+    Artisan::call('cache:clear');
+    Artisan::call('config:clear');
+    Artisan::call('view:clear');
+    Artisan::call('clear-compiled');
+    dd('all clear');
+    // return what you want
+});
 
 Route::get('/', [App\Http\Controllers\InventoryController::class, 'index'])->name('home');
 
